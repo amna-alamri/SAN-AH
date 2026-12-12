@@ -10,9 +10,9 @@
 <body class="bg-light">
 
   <!-- Responsive Bootstrap navigation bar: collapses into a hamburger menu on small screens -->
-  <nav class="navbar navbar-expand-xl navbar-light bg-success-subtle sticky-top shadow-sm">
+  <nav class="navbar navbar-expand-xxl navbar-dark bg-primary sticky-top shadow-sm">
     <div class="container-fluid">
-      <a class="navbar-brand d-flex align-items-center text-success-emphasis" href="index.html">
+      <a class="navbar-brand d-flex align-items-center text-white" href="index.html">
         <img src="logo.png" alt="SAN'AH logo" width="55" height="55" class="me-2">
         <span class="fw-bold fs-4">SAN'AH</span>
       </a>
@@ -23,29 +23,24 @@
       </button>
       <div class="collapse navbar-collapse" id="mainNavbar">
         <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="login_and_register.html">Login &amp; Register</a></li>
-          <li class="nav-item"><a class="nav-link" href="product.html">Products</a></li>
-          <li class="nav-item"><a class="nav-link" href="creators.html">Sellers &amp; Creators</a></li>
-          <li class="nav-item"><a class="nav-link" href="cart_and_order.html">Cart &amp; Order</a></li>
-          <li class="nav-item"><a class="nav-link" href="share_your_experience.html">Share Your Experience</a></li>
-          <li class="nav-item"><a class="nav-link" href="about_us.html">About Us</a></li>
-          <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Explore</a>
-            <ul class="dropdown-menu dropdown-menu-end">
-            <li><a class="dropdown-item active" href="questionnaire.html">Questionnaire</a></li>
-            <li><a class="dropdown-item" href="calculate.html">Shopping Calculator</a></li>
-            <li><a class="dropdown-item" href="funpage.html">Fun Page</a></li>
-            </ul>
-          </li>
+          <li class="nav-item"><a class="nav-link px-2" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="login_and_register.html">Login &amp; Register</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="product.html">Products</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="creators.html">Sellers &amp; Creators</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="cart_and_order.html">Cart &amp; Order</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="share_your_experience.html">Share Your Experience</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="about_us.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="contact.html">Contact Us</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="questionnaire.html">Questionnaire</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="calculate.html">Shopping Calculator</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="funpage.html">Fun Page</a></li>
         </ul>
       </div>
     </div>
   </nav>
 
   <main>
-    <section class="bg-success-subtle text-success-emphasis text-center py-5">
+    <section class="bg-primary text-white text-center py-5">
       <div class="container">
         <h1 class="display-4 fw-bold">Customer Questionnaire</h1>
         <p class="lead mb-0">Tell us what you think so we can serve local makers and buyers better.</p>
@@ -55,25 +50,25 @@
     <section class="container py-5">
       <div class="row justify-content-center"><div class="col-12 col-lg-8">
         <div class="card border-0 shadow-sm"><div class="card-body p-4">
-          <h2 class="h3 text-success-emphasis mb-4">Your feedback</h2>
+          <h2 class="h3 text-primary-emphasis mb-4">Your feedback</h2>
           <!-- novalidate: we use our own JavaScript rules (js/questionnaire.js) -->
-          <form id="questionnaireForm" novalidate>
+          <form id="questionnaireForm" novalidate action="process_questionnaire.php" method="post">
 
             <div class="mb-3">
               <label for="fullName" class="form-label">Full name</label>
-              <input type="text" class="form-control" id="fullName" placeholder="e.g. Aisha Al Said" autocomplete="name">
+              <input type="text" class="form-control" id="fullName" name="full_name" placeholder="e.g. Aisha Al Said" autocomplete="name">
               <div class="invalid-feedback" id="fullNameFeedback"></div>
             </div>
 
             <div class="row">
               <div class="col-12 col-md-6 mb-3">
                 <label for="email" class="form-label">Email</label>
-                <input type="text" class="form-control" id="email" placeholder="name@example.com" autocomplete="email">
+                <input type="text" class="form-control" id="email" name="email" placeholder="name@example.com" autocomplete="email">
                 <div class="invalid-feedback" id="emailFeedback"></div>
               </div>
               <div class="col-12 col-md-6 mb-3">
                 <label for="phone" class="form-label">Mobile number</label>
-                <input type="text" class="form-control" id="phone" placeholder="9123 4567" autocomplete="tel">
+                <input type="text" class="form-control" id="phone" name="phone" placeholder="9123 4567" autocomplete="tel">
                 <div class="invalid-feedback" id="phoneFeedback"></div>
               </div>
             </div>
@@ -88,7 +83,7 @@
 
             <div class="mb-3">
               <label for="category" class="form-label">Your favourite category</label>
-              <select class="form-select" id="category">
+              <select class="form-select" id="category" name="category">
                 <option>Fashion &amp; Clothing</option><option>Art &amp; Crafts</option>
                 <option>Home Decor</option><option>Food</option>
               </select>
@@ -96,19 +91,19 @@
 
             <fieldset class="mb-3">
               <legend class="h6">What do you like about SAN'AH?</legend>
-              <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" name="likes" id="like1" value="Unique products"><label class="form-check-label" for="like1">Unique products</label></div>
-              <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" name="likes" id="like2" value="Fair prices"><label class="form-check-label" for="like2">Fair prices</label></div>
-              <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" name="likes" id="like3" value="Supporting local makers"><label class="form-check-label" for="like3">Supporting local makers</label></div>
+              <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" name="likes[]" id="like1" value="Unique products"><label class="form-check-label" for="like1">Unique products</label></div>
+              <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" name="likes[]" id="like2" value="Fair prices"><label class="form-check-label" for="like2">Fair prices</label></div>
+              <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" name="likes[]" id="like3" value="Supporting local makers"><label class="form-check-label" for="like3">Supporting local makers</label></div>
             </fieldset>
 
             <div class="mb-3">
               <label for="satisfaction" class="form-label">Overall satisfaction: <strong id="satisfactionValue">5 / 10</strong></label>
-              <input type="range" class="form-range" id="satisfaction" min="1" max="10" value="5">
+              <input type="range" class="form-range" id="satisfaction" name="satisfaction" min="1" max="10" value="5">
             </div>
 
             <div class="mb-3">
               <label for="comment" class="form-label">Your comment</label>
-              <textarea class="form-control" id="comment" rows="4" placeholder="Tell us what we can improve..."></textarea>
+              <textarea class="form-control" id="comment" name="comment" rows="4" placeholder="Tell us what we can improve..."></textarea>
               <div class="d-flex justify-content-between">
                 <div class="invalid-feedback d-block" id="commentFeedback"></div>
                 <div class="form-text ms-auto" id="commentCount">0 / 300</div>
@@ -116,13 +111,13 @@
             </div>
 
             <div class="form-check mb-4">
-              <input class="form-check-input" type="checkbox" id="agree">
+              <input class="form-check-input" type="checkbox" id="agree" name="agree" value="yes">
               <label class="form-check-label" for="agree">I agree that SAN'AH may use my answers to improve the website.</label>
               <div class="invalid-feedback">You must agree before sending.</div>
             </div>
 
             <div class="d-flex gap-2">
-              <button type="submit" class="btn btn-success">Send feedback</button>
+              <button type="submit" class="btn btn-primary">Send feedback</button>
               <button type="reset" class="btn btn-outline-secondary">Clear</button>
             </div>
           </form>
@@ -136,17 +131,17 @@
         <div class="modal-header"><h2 class="modal-title h5" id="thanksTitle">Thank you for your feedback!</h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
         <div class="modal-body"><p>Here is what we received:</p><ul id="summaryList"></ul></div>
-        <div class="modal-footer"><button type="button" class="btn btn-success" data-bs-dismiss="modal">Close</button></div>
+        <div class="modal-footer"><button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button></div>
       </div></div>
     </div>
   </main>
 
-  <footer class="bg-success-subtle text-success-emphasis text-center py-4 mt-5">
+  <footer class="bg-primary-subtle text-primary-emphasis text-center py-4 mt-5">
     <p class="mb-1">SAN'AH - A place for local makers and their products.</p>
     <p class="mb-1">COMP3700 - Sultan Qaboos University - FALL26</p>
     <p class="mb-0">
-      <a class="link-success" href="about_us.html">About Us</a> |
-      <a class="link-success" href="contact.html">Contact Us</a>
+      <a class="link-primary" href="about_us.html">About Us</a> |
+      <a class="link-primary" href="contact.html">Contact Us</a>
     </p>
   </footer>
 

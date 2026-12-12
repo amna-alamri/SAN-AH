@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SAN'AH - Home</title>
 
-  <!-- Bootstrap 5 is the ONLY stylesheet used on this site -->
+  
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
 </head>
@@ -13,43 +13,42 @@
 <body class="bg-light">
 
   <!-- Responsive Bootstrap navigation bar -->
-     <nav class="navbar navbar-expand-xl navbar-light bg-success-subtle sticky-top shadow-sm">
+   <nav class="navbar navbar-expand-xxl navbar-dark bg-primary sticky-top shadow-sm">
     <div class="container-fluid">
-      <a class="navbar-brand d-flex align-items-center text-success-emphasis" href="index.html">
+      <a class="navbar-brand d-flex align-items-center text-white" href="index.html">
         <img src="logo.png" alt="SAN'AH logo" width="55" height="55" class="me-2">
         <span class="fw-bold fs-4">SAN'AH</span>
       </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
               data-bs-target="#mainNavbar" aria-controls="mainNavbar"
               aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
+            <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="mainNavbar">
         <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="login_and_register.html">Login &amp; Register</a></li>
-          <li class="nav-item"><a class="nav-link" href="product.html">Products</a></li>
-          <li class="nav-item"><a class="nav-link" href="creators.html">Sellers &amp; Creators</a></li>
-          <li class="nav-item"><a class="nav-link" href="cart_and_order.html">Cart &amp; Order</a></li>
-          <li class="nav-item"><a class="nav-link" href="share_your_experience.html">Share Your Experience</a></li>
-          <li class="nav-item"><a class="nav-link" href="about_us.html">About Us</a></li>
-          <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Explore</a>
-            <ul class="dropdown-menu dropdown-menu-end">
-            <li><a class="dropdown-item" href="questionnaire.html">Questionnaire</a></li>
-            <li><a class="dropdown-item" href="calculate.html">Shopping Calculator</a></li>
-            <li><a class="dropdown-item" href="funpage.html">Fun Page</a></li>
-            </ul>
-          </li>
-        </ul>
+          <li class="nav-item"><a class="nav-link px-2 active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="login_and_register.html">Login &amp; Register</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="product.html">Products</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="creators.html">Sellers &amp; Creators</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="cart_and_order.html">Cart &amp; Order</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="share_your_experience.html">Share Your Experience</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="about_us.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="contact.html">Contact Us</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="questionnaire.html">Questionnaire</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="calculate.html">Shopping Calculator</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="funpage.html">Fun Page</a></li>
+      </ul>
       </div>
     </div>
-  </nav>
+   </nav>
 
    <main>
-    <section class="bg-success-subtle text-success-emphasis text-center py-5">
-      <div class="container">
+    <section class="position-relative overflow-hidden bg-primary text-center text-white py-5">
+      <!-- Banner photo with a blue layer on top (Bootstrap classes only) -->
+      <img src="title-bg.jpg" alt="" class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover">
+      <div class="position-absolute top-0 start-0 w-100 h-100 bg-primary opacity-75"></div>
+      <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-25"></div>
+      <div class="container position-relative">
         <h1 class="display-1 fw-bold">SAN'AH</h1>
         <p class="fs-3 fw-semibold fst-italic">Small businesses, big stories.</p>
         <p class="lead">
@@ -57,37 +56,37 @@
           producers and buyers in one simple marketplace.
         </p>
 
-        <form class="row justify-content-center g-2 mt-4" action="https://httpbin.org/get" method="get">
+        <form class="row justify-content-center g-2 mt-4" action="search_home.php" method="get">
           <div class="col-12 col-md-6">
             <label for="homeSearch" class="visually-hidden">Search products or sellers</label>
             <input class="form-control form-control-lg" type="text" id="homeSearch"
                   name="search" placeholder="Search products or sellers">
           </div>
           <div class="col-12 col-md-auto">
-            <button class="btn btn-success btn-lg w-100" type="submit">Search</button>
+            <button class="btn btn-light btn-lg w-100" type="submit">Search</button>
           </div>
         </form>
       </div>
     </section>
 
     <section class="container py-5 text-center">
-      <h2 class="text-success-emphasis mb-4">How would you like to join?</h2>
+      <h2 class="text-primary-emphasis mb-4">How would you like to join?</h2>
       <div class="row g-4 justify-content-center">
         <div class="col-12 col-md-6">
           <div class="card h-100 bg-white border-0 shadow-sm">
             <div class="card-body p-4">
-              <h3 class="card-title text-success-emphasis">Seller / Creator</h3>
+              <h3 class="card-title text-primary-emphasis">Seller / Creator</h3>
               <p class="card-text text-secondary">List your products in a few easy steps and reach more customers.</p>
-              <a class="btn btn-success" href="seller_login.html">Sell with SAN'AH</a>
+              <a class="btn btn-primary" href="seller_login.html">Sell with SAN'AH</a>
             </div>
           </div>
         </div>
         <div class="col-12 col-md-6">
         <div class="card h-100 bg-white border-0 shadow-sm">
           <div class="card-body p-4">
-            <h3 class="card-title text-success-emphasis">Buyer</h3>
+            <h3 class="card-title text-primary-emphasis">Buyer</h3>
             <p class="card-text text-secondary">Browse local handmade products and order in one place.</p>
-            <a class="btn btn-success" href="buyer_login.html">Start shopping</a>
+            <a class="btn btn-primary" href="buyer_login.html">Start shopping</a>
           </div>
         </div>
       </div>
@@ -97,13 +96,13 @@
 
 
     <section class="container py-4 text-center">
-      <h2 class="text-success-emphasis mb-4">Browse by category</h2>
+      <h2 class="text-primary-emphasis mb-4">Browse by category</h2>
       <div class="row g-4">
         <div class="col-12 col-sm-6 col-lg-3">
           <div class="card h-100 border-0 shadow-sm">
             <img src="fashion.jpg" class="card-img-top" alt="Fashion and clothing">
             <div class="card-body">
-               <h3 class="h5 card-title"><a class="link-success text-decoration-none" href="product.html">Fashion &amp; Clothing</a></h3>
+               <h3 class="h5 card-title"><a class="link-primary text-decoration-none" href="product.html">Fashion &amp; Clothing</a></h3>
             </div>
           </div>
         </div>
@@ -111,7 +110,7 @@
           <div class="card h-100 border-0 shadow-sm">
             <img src="art.jpg" class="card-img-top" alt="Art and crafts">
             <div class="card-body">
-              <h3 class="h5 card-title"><a class="link-success text-decoration-none" href="product.html">Art &amp; Crafts</a></h3>
+              <h3 class="h5 card-title"><a class="link-primary text-decoration-none" href="product.html">Art &amp; Crafts</a></h3>
             </div>
           </div>
         </div>
@@ -120,7 +119,7 @@
           <div class="card h-100 border-0 shadow-sm">
             <img src="decor.jpg" class="card-img-top" alt="Home decor">
             <div class="card-body">
-              <h3 class="h5 card-title"><a class="link-success text-decoration-none" href="product.html">Home Decor</a></h3>
+              <h3 class="h5 card-title"><a class="link-primary text-decoration-none" href="product.html">Home Decor</a></h3>
             </div>
           </div>
         </div>
@@ -129,7 +128,7 @@
           <div class="card h-100 border-0 shadow-sm">
             <img src="food.jpg" class="card-img-top" alt="Food">
             <div class="card-body">
-              <h3 class="h5 card-title"><a class="link-success text-decoration-none" href="product.html">Food</a></h3>
+              <h3 class="h5 card-title"><a class="link-primary text-decoration-none" href="product.html">Food</a></h3>
             </div>
           </div>
         </div>
@@ -138,7 +137,7 @@
     
       
     <section class="container py-5 text-center">
-      <h2 class="text-success-emphasis mb-4">Featured products</h2>
+      <h2 class="text-primary-emphasis mb-4">Featured products</h2>
       <div class="row g-4">
         <div class="col-12 col-md-4">
           <a href="product.html" class="text-decoration-none text-dark">
@@ -181,7 +180,7 @@
     </section>
 
     <section class="container py-5">
-      <h2 class="text-success-emphasis text-center mb-4">Gallery</h2>
+      <h2 class="text-primary-emphasis text-center mb-4">Gallery</h2>
       <div id="sanahGallery" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
         <div class="carousel-indicators">
           <button type="button" data-bs-target="#sanahGallery" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
@@ -212,12 +211,12 @@
       </div>
     </section>
     
-    <section class="container-fluid bg-success-subtle py-5">
+    <section class="container-fluid bg-primary-subtle py-5">
       <div class="container text-center">
-        <h2 class="text-success-emphasis mb-4">Featured seller</h2>
-        <img class="img-fluid rounded border border-3 border-success mb-3"
+        <h2 class="text-primary-emphasis mb-4">Featured seller</h2>
+        <img class="img-fluid rounded border border-3 border-primary mb-3"
              src="seller.jpg" alt="Featured seller" width="300">
-        <h3 class="h4 text-success-emphasis">Teen and Athar | An Omani Craftsman's Journey</h3>
+        <h3 class="h4 text-primary-emphasis">Teen and Athar | An Omani Craftsman's Journey</h3>
         <p class="text-start">
           In the historic lanes of Bahla—Oman's iconic heartland of traditional pottery—Salem Al-Busaidi sits at his water-powered potter’s wheel inside his family workshop. 
           Having learned the art of pottery from his father at the age of ten, Salem grew up immersed in a craft that has spanned centuries of Omani heritage.
@@ -234,47 +233,49 @@
           Through SAN'AH, Salem shares a piece of Oman's soul and rich Bahla craftsmanship with every home.
         </p>
 
-        <a class="btn btn-success" href="creators.html">Meet our sellers</a>
+        <a class="btn btn-primary" href="creators.html">Meet our sellers</a>
       </div>
 
     </section>
 
     <section class="container py-5 text-center">
-      <h2 class="text-success-emphasis mb-4">Explore more</h2>
+      <h2 class="text-primary-emphasis mb-4">Explore more</h2>
       <div class="row g-3 justify-content-center">
         <div class="col-12 col-md-4">
-          <a class="btn btn-outline-success w-100" href="questionnaire.html">Questionnaire</a>
+          <a class="btn btn-outline-primary w-100" href="questionnaire.html">Questionnaire</a>
         </div>
         <div class="col-12 col-md-4">
-          <a class="btn btn-outline-success w-100" href="calculate.html">Shopping Calculator</a>
+          <a class="btn btn-outline-primary w-100" href="calculate.html">Shopping Calculator</a>
         </div>
         <div class="col-12 col-md-4">
-          <a class="btn btn-outline-success w-100" href="funpage.html">Fun Page</a>
+          <a class="btn btn-outline-primary w-100" href="funpage.html">Fun Page</a>
         </div>
       </div>
     </section>
    </main>
 
     
-   <div class="bg-warning-subtle text-success-emphasis py-2">
+   <div class="bg-warning-subtle text-primary-emphasis py-2">
     <marquee behavior="scroll" direction="left">
       Welcome to SAN'AH -- Small businesses, big stories. Today is <span id="currentDateTime"></span>.
     </marquee>
    </div>
 
   <!-- ========== Footer: project info and quick links ========== -->
-  <footer class="bg-success-subtle text-success-emphasis text-center py-4">
+  <footer class="bg-primary-subtle text-primary-emphasis text-center py-4">
     
     <p class="mb-1">SAN'AH - A place for local makers and their products.</p>
     <p class="mb-1">COMP3700 - Sultan Qaboos University - FALL26</p>
     <p class="mb-0">
-      <a class="link-success" href="about_us.html">About Us</a> | 
-      <a class="link-success" href="contact.html">Contact Us</a>
+      <a class="link-primary" href="about_us.html">About Us</a> | 
+      <a class="link-primary" href="contact.html">Contact Us</a>
     </p>
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   
-  <script src="js/clock.js"></script>
+  <script src="js/clock.js">
+    
+  </script>
 
 </body>
 </html>

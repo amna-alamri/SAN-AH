@@ -43,13 +43,13 @@ function shuffle(array) {
 function reveal(card) {
   card.querySelector('.card-back').classList.add('d-none');
   card.querySelector('.card-front').classList.remove('d-none');
-  card.classList.add('border-success', 'border-3');
+  card.classList.add('border-primary', 'border-3');
 }
 // Turn a card face-down again
 function hide(card) {
   card.querySelector('.card-back').classList.remove('d-none');
   card.querySelector('.card-front').classList.add('d-none');
-  card.classList.remove('border-success', 'border-3');
+  card.classList.remove('border-primary', 'border-3');
 }
 
 // Called every time the player clicks a card
@@ -74,8 +74,8 @@ function flipCard(card) {
     // ----- MATCH: keep both cards open and mark them as finished -----
     firstCard.setAttribute('data-done', '1');
     card.setAttribute('data-done', '1');
-    firstCard.classList.add('bg-success-subtle');
-    card.classList.add('bg-success-subtle');
+    firstCard.classList.add('bg-primary-subtle');
+    card.classList.add('bg-primary-subtle');
     matchedPairs++;
     firstCard = null;
     if (matchedPairs === pictures.length) { winGame(); }
@@ -140,7 +140,7 @@ function newGame() {
 
     // Face-down side: a green block with a question mark
     var back = document.createElement('div');
-    back.className = 'card-back ratio ratio-1x1 bg-success text-white';
+    back.className = 'card-back ratio ratio-1x1 bg-primary text-white';
     back.innerHTML = '<div class="d-flex align-items-center justify-content-center display-4 fw-bold">?</div>';
 
     // Face-up side: the product picture (hidden at the start)

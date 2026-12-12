@@ -10,6 +10,9 @@
  *   4. Comment    -> 20 to 300 characters, no link, no character repeated 4+ times
  * Radio buttons are also checked (one answer must be chosen).
  *
+ * The submit check is the function validateQuestionnaireForm (validation function 1 of Part 4).
+ * When all fields are valid the form is sent to process_questionnaire.php.
+ *
  * HOW FEEDBACK IS SHOWN: Bootstrap classes "is-valid" (green) and "is-invalid" (red)
  * are added to the input; the text of the error is written in the .invalid-feedback div.
  */
@@ -93,9 +96,8 @@ document.getElementById('satisfaction').addEventListener('input', function (e) {
   document.getElementById('satisfactionValue').textContent = e.target.value + ' / 10';
 });
 
-// ---------- When the form is submitted ----------
-document.getElementById('questionnaireForm').addEventListener('submit', function (event) {
-  event.preventDefault(); // we handle the submit ourselves (nothing leaves the page)
+// ---------- Validation function 1: called when the questionnaire form is submitted ----------
+function validateQuestionnaireForm(event) {
   var allValid = true;
 
   // 1. Run every text rule. We use "&&" after the call so ALL fields get checked and coloured.
@@ -111,30 +113,28 @@ document.getElementById('questionnaireForm').addEventListener('submit', function
   if (!heard) { heardError.classList.remove('d-none'); allValid = false; }
   else        { heardError.classList.add('d-none'); }
 
-  // 3. Checkbox agreement is required
+  // 3. Logical rule: a low satisfaction (3 or less) needs a longer explanation (40+ characters)
+  var satisfaction = Number(document.getElementById('satisfaction').value);
+  var comment = document.getElementById('comment');
+  if (satisfaction <= 3 && comment.value.trim().length < 40) {
+    showResult(comment, 'Your satisfaction is low (' + satisfaction + '/10), so please explain why in at least 40 characters.');
+    allValid = false;
+  }
+
+  // 4. Checkbox agreement is required
   var agree = document.getElementById('agree');
   agree.classList.toggle('is-invalid', !agree.checked);
   if (!agree.checked) { allValid = false; }
 
-  if (!allValid) { return; } // stop here, the user must fix the red fields
+  // If something is wrong we STOP the submit. If everything is valid the form is sent to PHP.
+  if (!allValid) { event.preventDefault(); }
+}
+document.getElementById('questionnaireForm').addEventListener('submit', validateQuestionnaireForm);
 
-  // ---- Everything is valid: collect the answers and show them in a Bootstrap modal ----
-  var likes = [];
-  document.querySelectorAll('input[name="likes"]:checked').forEach(function (box) {
-    likes.push(box.value);
-  });
-  var summary =
-    '<li><strong>Name:</strong> ' + document.getElementById('fullName').value.trim() + '</li>' +
-    '<li><strong>Heard about us:</strong> ' + heard.value + '</li>' +
-    '<li><strong>Favourite category:</strong> ' + document.getElementById('category').value + '</li>' +
-    '<li><strong>Liked:</strong> ' + (likes.length ? likes.join(', ') : 'nothing selected') + '</li>' +
-    '<li><strong>Satisfaction:</strong> ' + document.getElementById('satisfaction').value + ' / 10</li>';
-  document.getElementById('summaryList').innerHTML = summary;
-  new bootstrap.Modal(document.getElementById('thanksModal')).show();
-
-  event.target.reset();                                   // clear the form
+// Clear the green/red marks when the Clear button is pressed
+document.getElementById('questionnaireForm').addEventListener('reset', function () {
   document.querySelectorAll('.is-valid, .is-invalid').forEach(function (el) {
-    el.classList.remove('is-valid', 'is-invalid');        // remove green/red marks
+    el.classList.remove('is-valid', 'is-invalid');
   });
   document.getElementById('commentCount').textContent = '0 / 300';
   document.getElementById('satisfactionValue').textContent = '5 / 10';
